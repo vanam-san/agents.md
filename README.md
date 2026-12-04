@@ -86,9 +86,10 @@ rather than replacing them blindly.
 
 ### 2. Reference the central instructions
 
-Add a reference to the publicly accessible central `AGENTS.md`:
+Reference the shared `AGENTS.md` from the `vanam-san/agents.md` fork to use its modified
+workflow:
 
-<https://raw.githubusercontent.com/jarmos-san/agents.md/refs/heads/main/AGENTS.md>
+<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md>
 
 Your project-specific file should explicitly instruct the coding agent to retrieve and read
 the central document before beginning a task.
@@ -104,7 +105,7 @@ For example:
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-https://raw.githubusercontent.com/jarmos-san/agents.md/refs/heads/main/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
 
 Follow those instructions together with the project-specific requirements defined in this
 file.
@@ -147,7 +148,7 @@ Replace the example content with details that accurately describe your repositor
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-https://raw.githubusercontent.com/jarmos-san/agents.md/refs/heads/main/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
 
 Follow those instructions together with the project-specific requirements defined in this
 file.
@@ -259,7 +260,7 @@ I want to create a project-specific AGENTS.md for this repository.
 
 First, retrieve and read the shared engineering instructions from:
 
-https://raw.githubusercontent.com/jarmos-san/agents.md/refs/heads/main/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
 
 Follow those instructions throughout this task.
 
@@ -308,6 +309,22 @@ separately authorised.
 
 This workflow allows the agent to do most of the repository analysis while keeping the final
 instructions under your control.
+
+## Generated repository documentation
+
+The shared instructions require coding agents to create and refresh a root `doc/` folder
+during approved work. It contains an architecture diagram, a technical log with
+AI-generated commit descriptions, a technology stack and dependency inventory, and a
+release log.
+Agents use existing repository tooling and metadata. The workflow requires no additional
+dependencies and works across platforms.
+
+This repository's generated documentation is available locally:
+
+- [Architecture](./doc/architecture.md)
+- [Technical log](./doc/technical-log.md)
+- [Technology stack](./doc/technology-stack.md)
+- [Release log](./doc/releases.md)
 
 ## Contributing
 

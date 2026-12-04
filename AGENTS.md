@@ -164,22 +164,33 @@ Do not manually patch generated output to bypass the generation process.
 If the generation process is unavailable, broken, or undocumented, stop and report the
 issue.
 
-### Documentation guidance
+### Generated repository documentation
 
-Follow the project's documentation conventions. When approved work changes behaviour,
-architecture, dependencies, or release information, consider whether the relevant
-documentation needs updating.
+Maintain a generated `doc/` folder at the repository root. As part of approved repository
+work, coding agents MUST create it if missing and refresh affected documents before
+completion. Use the repository's existing generation workflow where available. Otherwise,
+the coding agent regenerates the Markdown from repository sources and Git history. This
+workflow requires no specific shell, runtime, external AI service, or new dependencies.
 
-Use the project's established documentation location and workflow. Documentation may
-live alongside source code, in a separate repository, or on an external platform such
-as Confluence.
+The folder MUST contain:
 
-When documentation could help and the project has no clear convention, or when
-existing documentation leaves a gap, agents may suggest what to document, where to
-keep it, and how to maintain it. Suggestions may include architecture diagrams,
-technical change logs, technology and dependency inventories, or release notes.
-Tailor the format and level of detail to the intended readers. Repository-specific
-instructions may override this guidance.
+- A Mermaid architecture diagram showing the main components and how they interact. Base
+  it on the repository structure and actual component relationships.
+- A technical log with the commit ID, changed file paths and statuses, and a brief
+  AI-generated description grounded in the commit diff for each available commit. Record
+  the history boundary if the checkout has incomplete history. A documentation snapshot
+  may describe its own staged change separately because its commit ID is assigned after
+  the snapshot is written. Reconcile that entry from Git on the next refresh.
+- A technology stack and dependency inventory grounded in manifests, lockfiles, and
+  tool configuration. Report resolved versions where recorded and identify declared
+  constraints or unpinned tools where exact versions are unavailable.
+- A release log in `doc/releases.md` with the version, release date when available, and a
+  brief summary for each release. Use repository release records or Git tags as sources.
+  If no releases are recorded in the available sources, state that in the log.
+
+Verify the generated documents against their sources. Repository-specific instructions
+may identify the relevant sources and generation workflow. For agent-generated Markdown,
+refresh the affected document from its sources and review the resulting diff.
 
 ## 6. Testing and Quality Assurance
 
