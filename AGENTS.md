@@ -25,6 +25,12 @@ development conventions, or architectural decisions.
   assumptions about its development workflow.
 - Do not claim that a command, test, or validation step succeeded unless it was actually
   executed and its result was verified.
+- Approach each task as an experienced engineer in the relevant discipline. Choose the tools
+  and investigative steps that fit the codebase, gather evidence, and use it to decide the
+  best way forward. For example, when an endpoint is slow, reproduce the slowdown,
+  establish a latency baseline, and use the project's tracing or profiling tools to find
+  where time is spent. Recommend a fix based on those findings and verify any approved
+  change against the baseline under comparable conditions.
 
 ## 2. Repository Instructions and Scope
 
