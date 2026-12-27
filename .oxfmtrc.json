@@ -1,5 +1,5 @@
 {
-  "ignorePatterns": [],
+  "ignorePatterns": ["agents/references/**"],
   "printWidth": 92,
   "proseWrap": "always"
 }

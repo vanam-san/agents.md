@@ -39,6 +39,7 @@ The instructions cover:
 - Pull request titles, descriptions, and approval.
 - External and destructive actions.
 - Completion reporting.
+- Specialist guardian agents, called only when a task needs them.
 
 ### Why maintain a public repository for `AGENTS.md`?
 
@@ -113,7 +114,25 @@ file.
 If the shared instructions cannot be retrieved, report the issue before proceeding.
 ```
 
-### 3. Add project-specific context
+### 3. Name the project sheet
+
+The project sheet is the document that holds the project's purpose, requirements, stack,
+commands, and constraints. Name it in the project's root `AGENTS.md` with one line, so
+agents read it first:
+
+```markdown
+Project sheet: `<path>`
+```
+
+The project's `AGENTS.md` takes precedence over the sheet, and the sheet takes precedence
+over the shared instructions. Neither can remove the approval steps. If the project has no
+sheet, write `Project sheet: none`.
+
+Keep each fact in one place. If the sheet covers the purpose, stack, commands, or
+constraints, leave those sections out of `AGENTS.md`, because a stale copy there would
+override the sheet.
+
+### 4. Add project-specific context
 
 The project-specific `AGENTS.md` should contain information that is relevant to the
 repository and cannot be reasonably inferred from the central instructions.
@@ -134,7 +153,7 @@ Depending on the project, this may include:
 Keep the instructions concise and actionable. Prefer referencing existing documentation over
 duplicating large sections of it.
 
-### 4. Example project-specific `AGENTS.md`
+### 5. Example project-specific `AGENTS.md`
 
 The following is a starting point for a project-specific instruction file.
 
@@ -154,6 +173,10 @@ Follow those instructions together with the project-specific requirements define
 file.
 
 If the shared instructions cannot be retrieved, report the issue before proceeding.
+
+## Project Sheet
+
+Project sheet: `<path>`
 
 ## Project Overview
 
@@ -191,7 +214,7 @@ shared instructions.
 The example above is deliberately generic. A useful project-specific `AGENTS.md` should
 reflect the actual repository rather than contain sections that do not apply.
 
-### 5. Use directory-level instructions when necessary
+### 6. Use directory-level instructions when necessary
 
 For larger repositories or monorepos, you may add additional `AGENTS.md` files inside
 specific directories.
@@ -219,7 +242,7 @@ Directory-level files provide additional requirements for the areas they cover.
 Follow the instruction precedence rules defined in the central document when multiple
 `AGENTS.md` files apply to the same task.
 
-### 6. Keep the instructions maintainable
+### 7. Keep the instructions maintainable
 
 The central `AGENTS.md` should remain the source of truth for general engineering practices.
 
@@ -277,18 +300,22 @@ The project-specific AGENTS.md should:
 1. Reference the shared engineering instructions and explicitly
    instruct coding agents to retrieve and follow them.
 
-2. Provide concise project-specific context that is not already
+2. Name the project sheet with a line such as
+   "Project sheet: `<path>`", or "Project sheet: none".
+   Do not repeat what the sheet already covers.
+
+3. Provide concise project-specific context that is not already
    covered by the shared instructions.
 
-3. Document relevant development, build, test, lint, and
+4. Document relevant development, build, test, lint, and
    formatting commands.
 
-4. Document important architectural decisions, domain rules,
+5. Document important architectural decisions, domain rules,
    security considerations, and implementation constraints.
 
-5. Avoid duplicating the entire shared AGENTS.md.
+6. Avoid duplicating the entire shared AGENTS.md.
 
-6. Include only instructions that are relevant and useful
+7. Include only instructions that are relevant and useful
    for future work in this repository.
 
 During this investigation, do not modify any repository files.
@@ -310,21 +337,69 @@ separately authorised.
 This workflow allows the agent to do most of the repository analysis while keeping the final
 instructions under your control.
 
-## Generated repository documentation
+## Guardian agents
 
-The shared instructions require coding agents to create and refresh a root `doc/` folder
-during approved work. It contains an architecture diagram, a technical log with
-AI-generated commit descriptions, a technology stack and dependency inventory, and a
-release log.
-Agents use existing repository tooling and metadata. The workflow requires no additional
-dependencies and works across platforms.
+The [`agents/`](./agents/) folder holds specialist agents that review or support a task in a
+separate context. Agents check the triggers in [`AGENTS.md`](./AGENTS.md#11-guardian-agents)
+on every task and call only the guardians that match. A typo fix calls none.
 
-This repository's generated documentation is available locally:
+| Guardian                                            | Focus                                                    |
+| --------------------------------------------------- | -------------------------------------------------------- |
+| [Code Review](./agents/code-review-guardian.md)     | Correctness, design, tests, and better approaches        |
+| [Security](./agents/security-guardian.md)           | Attack paths, secrets, and dependencies                  |
+| [Privacy](./agents/privacy-guardian.md)             | Personal, financial, and health data                     |
+| [QA](./agents/qa-guardian.md)                       | Integration, contract, end-to-end, and performance tests |
+| [Platform](./agents/platform-guardian.md)           | Kubernetes and infrastructure as code                    |
+| [Delivery](./agents/delivery-guardian.md)           | Releases, monitoring, and recovery                       |
+| [Product Owner](./agents/product-owner-guardian.md) | Specifications and project sheets                        |
+| [Developer](./agents/developer-guardian.md)         | Delegated work within an approved plan                   |
+| [Documentation](./agents/documentation-guardian.md) | Stack, architecture, change log, releases, and decisions |
 
-- [Architecture](./doc/architecture.md)
-- [Technical log](./doc/technical-log.md)
-- [Technology stack](./doc/technology-stack.md)
-- [Release log](./doc/releases.md)
+Guardians cannot commit, push, open pull requests, or approve anything. Only Developer, QA
+(tests), and Documentation (`codemap/`) may edit files, and only within an approved plan.
+
+### Installing the guardians
+
+Copy the files from a clone of this repository, and copy them again when they change. Then
+start a new session, because a running one keeps the versions it loaded:
+
+| Tool        | Copy                   | To                                |
+| ----------- | ---------------------- | --------------------------------- |
+| Claude Code | `agents/*-guardian.md` | `~/.claude/agents/`               |
+| Claude Code | `agents/references/`   | `~/.claude/guardians/references/` |
+| Codex       | `agents/*-guardian.md` | `~/.codex/guardians/`             |
+| Codex       | `agents/references/`   | `~/.codex/guardians/references/`  |
+| Codex       | `agents/codex/*.toml`  | `~/.codex/agents/`                |
+
+Replace the `references/` folder rather than copying into an existing one, or the new guides
+end up nested inside the old folder. Codex and Claude Code do not read `agents/NOTICE.md`;
+keep it, and `agents/licenses/`, with any copy you share with others.
+
+To install them for one Claude Code project instead, use that project's `.claude/agents/`
+and `.claude/guardians/references/`.
+
+Codex agent files do not set a sandbox, so guardians run with the permissions of the session
+that calls them. In every tool, "read-only" also depends on the guardian following its
+instructions, because it needs a shell to inspect changes.
+
+The guardians are adapted from widely used agents and skills published by Anthropic, Sentry,
+GitHub, Superpowers, and Addy Osmani. Security also uses a reference library that is copied
+unchanged and has its own licences. See the [notice](./agents/NOTICE.md) for versions,
+licences, and changes.
+
+## Repository map
+
+The shared instructions ask agents to keep a `codemap/` folder that records how the project
+is built. The Documentation guardian updates only the files that a change affects:
+
+- [Architecture map](./codemap/README.md)
+- [Technology stack](./codemap/technology-stack.md)
+- [Technical log](./codemap/technical-log.md)
+- [Releases](./codemap/releases.md)
+- [Decisions](./codemap/decisions.md)
+
+Purpose, requirements, commands, constraints, and the intended stack stay in each project's
+own project sheet.
 
 ## Contributing
 
