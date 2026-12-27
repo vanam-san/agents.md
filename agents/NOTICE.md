@@ -12,7 +12,7 @@ shortened for any project and coding agent, so none of the originals is responsi
 | Platform      | Awesome Copilot (`platform-sre-kubernetes`, `terraform-iac-reviewer`)                                |
 | Delivery      | Agent Skills (`shipping-and-launch`)                                                                 |
 | Product Owner | Agent Skills (`interview-me`, `spec-driven-development`)                                             |
-| Developer     | Superpowers (`test-driven-development`, `verification-before-completion`)                            |
+| Developer     | Agent Skills (`ci-cd-and-automation`); Superpowers (`verification-before-completion`)                |
 | Documentation | Agent Skills (`documentation-and-adrs`)                                                              |
 
 ## Sources and licences
@@ -43,13 +43,15 @@ treat the parts of the Security guardian adapted from it as available under thos
 ## Changes from the sources
 
 - Bound to the approval rules in [AGENTS.md](../AGENTS.md). Guardians cannot commit, push,
-  open issues or pull requests, or call each other, and reviewers do not edit files.
+  open issues or pull requests, or call each other, and work only in temporary copies. Only
+  Documentation may leave files in a project.
 - Made independent of `CLAUDE.md`, particular frameworks, and fixed file locations.
 - Uncertain findings go in a separate "To verify" list instead of being dropped.
 - Security: signed-in users count as possible attackers, and the `script:` input of
   `actions/github-script` counts as code.
 - Privacy: retention periods are left to the project.
-- Developer: never deletes work it did not create.
+- Developer: weighs parallel jobs against their repeated setup, and never recommends
+  dropping a check only to save time.
 
 The guardian names and the split into roles follow
 [SDLC Guardian Agents](https://github.com/vbomfim/sdlc-guardian-agents) by

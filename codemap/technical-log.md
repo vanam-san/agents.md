@@ -6,13 +6,17 @@ cover notable changes only.
 
 ## 2026-12-27
 
-- **Not committed yet:** added nine guardians in `agents/`, called only when a trigger in
-  `AGENTS.md` matches, because reviews by a fresh agent catch more but cost time on every
-  task. Added the security reference library and Codex wrappers.
-- **Not committed yet:** replaced `doc/` with `codemap/`, because the old name was easily
-  confused with `docs/`. The Documentation guardian now maintains it.
-- **Not committed yet:** made `AGENTS.md` work alongside a project sheet, with a clear order
-  of precedence, shorter plans for small changes, and defined limits for `APPROVE PLAN` and
+- **Not committed yet:** gave guardians full tools for temporary work outside the project,
+  and made them leave nothing behind except approved documents in `codemap/`. QA now
+  recommends tests instead of adding them. Developer now checks CI and tests and recommends
+  a slimmer CI instead of building. Removed project-level installation.
+- `92e6d95`: added nine guardians in `agents/`, called only when a trigger in `AGENTS.md`
+  matches, because reviews by a fresh agent catch more but cost time on every task. Added
+  the security reference library and Codex wrappers.
+- `92e6d95`: replaced `doc/` with `codemap/`, because the old name was easily confused with
+  `docs/`. The Documentation guardian now maintains it.
+- `92e6d95`: made `AGENTS.md` work alongside a project sheet, with a clear order of
+  precedence, shorter plans for small changes, and defined limits for `APPROVE PLAN` and
   `APPROVE PR`.
 
 ## 2026-12-13

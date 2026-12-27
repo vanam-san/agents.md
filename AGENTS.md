@@ -164,8 +164,9 @@ issue.
 
 Keep a `codemap/` folder at the repository root as a true record of how the project is
 built. Create it, or update it when a change makes it wrong, as part of approved work, and
-name the files in the plan. A change that affects none of them needs no map work. These
-files are written by agents directly, not by a generator.
+name the files in the plan. A change that affects none of them needs no map work. A review
+or question alone never creates it. These files are written by agents directly, not by a
+generator.
 
 - `codemap/README.md` (at most 60 lines): one Mermaid diagram of the main components,
   external services, and trust boundaries, plus links to the project sheet, manifests, and
@@ -331,22 +332,21 @@ asks for. If none match, call none.
 
 | Guardian                 | Call when                                                                                                                                                                |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `code-review-guardian`   | Code, build or CI configuration, or agent instructions change behaviour, or a plan has real design trade-offs                                                            |
+| `code-review-guardian`   | Code, build configuration, or agent instructions change behaviour, or a plan has real design trade-offs                                                                  |
 | `security-guardian`      | Access control, authentication, secrets, cryptography, untrusted input or uploads, new or changed dependencies, network exposure, or CI permissions are affected         |
 | `privacy-guardian`       | Personal, financial, or health data is collected, used, stored, logged, shared, or deleted in a new way                                                                  |
 | `qa-guardian`            | Behaviour changes across components, APIs, data stores, or user flows                                                                                                    |
 | `platform-guardian`      | Kubernetes, cluster policy, or infrastructure as code changes                                                                                                            |
 | `delivery-guardian`      | The deployment process, release pipeline, monitoring, or recovery changes, or the user prepares a release or incident review                                             |
 | `product-owner-guardian` | The user wants a specification, project sheet, or documentation audit, or a large request is too unclear to plan                                                         |
-| `developer-guardian`     | The user asks to delegate a build that has an approved plan                                                                                                              |
+| `developer-guardian`     | CI configuration or test commands change, CI fails or is slow, or the user asks to run or check the tests                                                                |
 | `documentation-guardian` | A dependency or tool, the main components or external services, or behaviour that others rely on changes, a costly-to-reverse decision is made, or a version is released |
 
 Typos, comments, wording, formatting, and mechanical edits that cannot change behaviour,
 such as renaming a private helper, trigger no guardian. When several rows seem to match,
 call the most specific guardian, and add another only for a separate risk that the first
 does not cover. Substantial new logic is such a risk: call `code-review-guardian` as well as
-the specialist. After `developer-guardian` finishes, check the triggers again for its
-changes.
+the specialist.
 
 Check `documentation-guardian` separately from the others. Call it last, once the reviews
 are done, so that it records the final result. For a release, call it after publishing. Its
@@ -357,18 +357,26 @@ own edits trigger no guardian.
   Call independent reviewers at the same time.
 - **What to give it:** the goal, the approved plan or requirements, the files or changes in
   scope, and the project sheet. Do not tell it which conclusion you expect.
-- **Limits:** guardians are read-only, except within a plan approved with `APPROVE PLAN`:
-  `developer-guardian`, `qa-guardian` for test files, and `documentation-guardian` for
-  `codemap/`. They never commit, push, open issues or pull requests, ask for approval, or
-  call other guardians. A guardian's verdict never replaces the user's approval.
+- **Limits:** guardians review, recommend, and leave. They may use any tool and install what
+  a review needs, but only in a temporary folder or container outside the project, which
+  they delete before reporting. Installing packages and running untrusted code needs a
+  container. The project stays as they found it. The one exception is
+  `documentation-guardian`, which may write to `codemap/` within a plan approved with
+  `APPROVE PLAN`. Guardians never commit, push, open issues or pull requests, change live
+  systems, ask for approval, or call other guardians. A guardian's verdict never replaces
+  the user's approval.
+- **Clean-up:** compare `git status --ignored` and a hash of `git diff HEAD` before and
+  after a guardian runs. This is a partial check: it can miss changes to ignored files and
+  Git settings. Report any change it left, and ask the user before removing it.
 - **Findings:** the main agent verifies each finding before acting on it. Fix confirmed
   critical and high findings within the approved scope, or bring them to the user. Reject a
   wrong finding with evidence. Suggest improvements outside the scope; do not apply them.
 - **Rounds:** allow at most three review rounds per task in total. Repeat reviews cover only
   the fixes.
 
-If your tool has no matching agent installed, read its definition from
-`https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/agents/<name>.md`.
+Never install guardians in a project. If your tool has no matching agent installed, read its
+definition from
+`https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/agents/<name>.md`.
 Give it to a separate agent. If your tool cannot run one, apply the definition yourself and
 report that the review was not independent. If the definition cannot be read, report that.
 

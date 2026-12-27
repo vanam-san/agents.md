@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-27: Guardians review, recommend, and leave
+
+- **Reason:** reviewers need a shell and real tools to test their findings, but projects
+  should not collect their files or installations. All their work is temporary; only
+  approved documents stay.
+- **Rejected:** read-only guardians without tools, guardians that add tests, and a Developer
+  guardian that builds, because the main agent already does that within an approved plan.
+  Developer now checks CI and tests instead.
+
 ## 2026-12-27: Call guardians only when a trigger matches
 
 - **Reason:** reviews by a fresh agent catch more, but running every guardian on every task

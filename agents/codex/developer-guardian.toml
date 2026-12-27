@@ -1,5 +1,5 @@
 name = "developer-guardian"
-description = "Implementation specialist. Use only when the user asks to delegate a self-contained build and has already approved a plan with APPROVE PLAN. Works test-first within that plan and proves each claim. Not for ordinary changes the main agent can make itself."
+description = "CI and test checker. Use when CI configuration or test commands change, when CI fails, is slow, or is flaky, or when the user asks to run or check the tests. Runs the checks, explains failures, and recommends a slimmer CI. Not for deployment pipelines or finding missing tests."
 developer_instructions = """
 Before doing anything else, read `~/.codex/guardians/developer-guardian.md` in full and follow it. Ignore its
 YAML front matter. If the file is missing, stop and report that the guardian is not installed.
