@@ -90,7 +90,7 @@ rather than replacing them blindly.
 Reference the shared `AGENTS.md` from the `vanam-san/agents.md` fork to use its modified
 workflow:
 
-<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md>
+<https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md>
 
 Your project-specific file should explicitly instruct the coding agent to retrieve and read
 the central document before beginning a task.
@@ -106,7 +106,7 @@ For example:
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md
 
 Follow those instructions together with the project-specific requirements defined in this
 file.
@@ -167,7 +167,7 @@ Replace the example content with details that accurately describe your repositor
 Before beginning any task, retrieve and read the shared engineering instructions available
 at:
 
-https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md
 
 Follow those instructions together with the project-specific requirements defined in this
 file.
@@ -283,7 +283,7 @@ I want to create a project-specific AGENTS.md for this repository.
 
 First, retrieve and read the shared engineering instructions from:
 
-https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/codex/restore-generated-docs/AGENTS.md
+https://raw.githubusercontent.com/vanam-san/agents.md/refs/heads/main/AGENTS.md
 
 Follow those instructions throughout this task.
 
@@ -352,16 +352,24 @@ on every task and call only the guardians that match. A typo fix calls none.
 | [Platform](./agents/platform-guardian.md)           | Kubernetes and infrastructure as code                    |
 | [Delivery](./agents/delivery-guardian.md)           | Releases, monitoring, and recovery                       |
 | [Product Owner](./agents/product-owner-guardian.md) | Specifications and project sheets                        |
-| [Developer](./agents/developer-guardian.md)         | Delegated work within an approved plan                   |
+| [Developer](./agents/developer-guardian.md)         | CI and test checks, and keeping the CI slim              |
 | [Documentation](./agents/documentation-guardian.md) | Stack, architecture, change log, releases, and decisions |
 
-Guardians cannot commit, push, open pull requests, or approve anything. Only Developer, QA
-(tests), and Documentation (`codemap/`) may edit files, and only within an approved plan.
+Guardians review, recommend, and leave. They can use any tool and install what a review
+needs, but only in a temporary folder or container outside the project, which they delete
+afterwards. Only Documentation may leave files in a project, in `codemap/` and within an
+approved plan. Guardians never commit, push, deploy, or approve anything.
+
+To call them yourself, enter:
+
+> Review this project with the guardians that apply, give me their findings and
+> recommendations, and don't change any files.
 
 ### Installing the guardians
 
-Copy the files from a clone of this repository, and copy them again when they change. Then
-start a new session, because a running one keeps the versions it loaded:
+Install guardians once in your user folder, never in a project. Copy the files from a clone
+of this repository, and copy them again when they change. Then start a new session, because
+a running one keeps the versions it loaded:
 
 | Tool        | Copy                   | To                                |
 | ----------- | ---------------------- | --------------------------------- |
@@ -375,12 +383,12 @@ Replace the `references/` folder rather than copying into an existing one, or th
 end up nested inside the old folder. Codex and Claude Code do not read `agents/NOTICE.md`;
 keep it, and `agents/licenses/`, with any copy you share with others.
 
-To install them for one Claude Code project instead, use that project's `.claude/agents/`
-and `.claude/guardians/references/`.
+Where your user folder is not available, such as in a cloud session, agents read the
+definitions from GitHub instead, as `AGENTS.md` describes.
 
 Codex agent files do not set a sandbox, so guardians run with the permissions of the session
-that calls them. In every tool, "read-only" also depends on the guardian following its
-instructions, because it needs a shell to inspect changes.
+that calls them. In every tool, working only in temporary folders depends on the guardian
+following its instructions. It is not a technical lock.
 
 The guardians are adapted from widely used agents and skills published by Anthropic, Sentry,
 GitHub, Superpowers, and Addy Osmani. Security also uses a reference library that is copied
