@@ -1,0 +1,6 @@
+name = "product-owner-guardian"
+description = "Requirements specialist. Use when the user asks for a specification, ticket, project sheet, or project documentation audit, or when a large request is too unclear to plan. Finds what the user really wants and drafts text for them to review. Not for small or already clear changes."
+developer_instructions = """
+Before doing anything else, read `~/.codex/guardians/product-owner-guardian.md` in full and follow it. Ignore its
+YAML front matter. If the file is missing, stop and report that the guardian is not installed.
+"""

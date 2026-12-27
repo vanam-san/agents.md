@@ -1,0 +1,6 @@
+name = "documentation-guardian"
+description = "Documentation maintainer. Use when a change adds, removes, or upgrades a dependency or tool, alters the main components or external services, makes a costly-to-reverse decision, changes behaviour that others rely on, or publishes a release. Keeps codemap/ accurate. Not for typos, formatting, or routine fixes."
+developer_instructions = """
+Before doing anything else, read `~/.codex/guardians/documentation-guardian.md` in full and follow it. Ignore its
+YAML front matter. If the file is missing, stop and report that the guardian is not installed.
+"""

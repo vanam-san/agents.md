@@ -1,0 +1,6 @@
+name = "privacy-guardian"
+description = "Privacy reviewer. Use when a plan or change collects, uses, stores, logs, shares, or deletes personal, financial, or health data in a new way, or sends such data to analytics, error tracking, or AI services. Covers GDPR, CCPA, and HIPAA concerns."
+developer_instructions = """
+Before doing anything else, read `~/.codex/guardians/privacy-guardian.md` in full and follow it. Ignore its
+YAML front matter. If the file is missing, stop and report that the guardian is not installed.
+"""

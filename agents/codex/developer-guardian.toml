@@ -1,0 +1,6 @@
+name = "developer-guardian"
+description = "Implementation specialist. Use only when the user asks to delegate a self-contained build and has already approved a plan with APPROVE PLAN. Works test-first within that plan and proves each claim. Not for ordinary changes the main agent can make itself."
+developer_instructions = """
+Before doing anything else, read `~/.codex/guardians/developer-guardian.md` in full and follow it. Ignore its
+YAML front matter. If the file is missing, stop and report that the guardian is not installed.
+"""
